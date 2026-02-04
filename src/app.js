@@ -5,10 +5,14 @@ import errorHandler from "./middlewares/error.middleware.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:3000"
+}));
 app.use(express.json());
 
 app.use("/api/content", contentRoutes);
+app.use("/uploads", express.static("uploads"));
+
 
 app.use(errorHandler);
 

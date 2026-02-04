@@ -17,7 +17,8 @@ export const createContent = async ({ profileId, type, text, fileUrl }) => {
     profileId,
     type,
     textContent: text,
-    fileUrl
+    fileUrl: fileUrl?.replace(/\\/g, "/")
+
   });
 };
 
